@@ -1,0 +1,21 @@
+     ✓ chats 2xx
+
+     checks.........................: 100.00% ✓ 11947      ✗ 0    
+     data_received..................: 8.5 MB  28 kB/s
+     data_sent......................: 7.0 MB  23 kB/s
+     http_req_blocked...............: avg=3.61µs  min=166ns    med=792ns    max=4.04ms   p(90)=3.08µs  p(95)=5.5µs  
+     http_req_connecting............: avg=1.03µs  min=0s       med=0s       max=4.02ms   p(90)=0s      p(95)=0s     
+   ✓ http_req_duration..............: avg=1.76ms  min=132.54µs med=750.93µs max=205.72ms p(90)=4.09ms  p(95)=6.83ms 
+       { expected_response:true }...: avg=1.76ms  min=132.54µs med=750.93µs max=205.72ms p(90)=4.09ms  p(95)=6.83ms 
+   ✓ http_req_failed................: 0.00%   ✓ 0          ✗ 35841
+     http_req_receiving.............: avg=27.78µs min=2.25µs   med=12µs     max=6.09ms   p(90)=47.37µs p(95)=82.45µs
+     http_req_sending...............: avg=11.13µs min=917ns    med=4.04µs   max=6.28ms   p(90)=15.91µs p(95)=28.62µs
+     http_req_tls_handshaking.......: avg=0s      min=0s       med=0s       max=0s       p(90)=0s      p(95)=0s     
+     http_req_waiting...............: avg=1.72ms  min=122.66µs med=715.59µs max=205.66ms p(90)=4.02ms  p(95)=6.78ms 
+     http_reqs......................: 35841   119.126607/s
+     iteration_duration.............: avg=1s      min=1s       med=1s       max=1.22s    p(90)=1.01s   p(95)=1.01s  
+     iterations.....................: 11947   39.708869/s
+     latency_chats_list.............: avg=2.7ms   min=162.75µs med=1.17ms   max=30.8ms   p(90)=7.77ms  p(95)=9.33ms 
+   ✓ login_failed...................: 0.00%   ✓ 0          ✗ 11947
+     vus............................: 40      min=40       max=40 
+     vus_max........................: 40      min=40       max=40 

@@ -1,0 +1,298 @@
+{
+  "title": "k6 Load Test",
+  "uid": "k6-main",
+  "schemaVersion": 39,
+  "refresh": "5s",
+  "time": { "from": "now-30m", "to": "now" },
+  "timezone": "",
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "HTTP Reqs (total)",
+      "gridPos": { "x": 0, "y": 0, "w": 6, "h": 4 },
+      "datasource": { "type": "influxdb", "uid": "k6-influxdb" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "fixed", "fixedColor": "green" },
+          "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] }
+        }, "overrides": []
+      },
+      "options": { "colorMode": "value", "graphMode": "none", "textMode": "value" },
+      "targets": [{
+        "refId": "A",
+        "datasource": { "type": "influxdb", "uid": "k6-influxdb" },
+        "rawQuery": true,
+        "query": "SELECT sum(\"value\") FROM \"http_reqs\" WHERE $timeFilter",
+        "resultFormat": "time_series"
+      }]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "WS sessions",
+      "gridPos": { "x": 6, "y": 0, "w": 6, "h": 4 },
+      "datasource": { "type": "influxdb", "uid": "k6-influxdb" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "fixed", "fixedColor": "purple" },
+          "thresholds": { "mode": "absolute", "steps": [{ "color": "purple", "value": null }] }
+        }, "overrides": []
+      },
+      "options": { "colorMode": "value", "graphMode": "none", "textMode": "value" },
+      "targets": [{
+        "refId": "A",
+        "datasource": { "type": "influxdb", "uid": "k6-influxdb" },
+        "rawQuery": true,
+        "query": "SELECT sum(\"value\") FROM \"ws_sessions\" WHERE $timeFilter",
+        "resultFormat": "time_series"
+      }]
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Checks pass rate",
+      "gridPos": { "x": 12, "y": 0, "w": 6, "h": 4 },
+      "datasource": { "type": "influxdb", "uid": "k6-influxdb" },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent", "min": 0, "max": 100,
+          "color": { "mode": "thresholds" },
+          "thresholds": { "mode": "absolute", "steps": [
+            { "color": "red", "value": null },
+            { "color": "orange", "value": 90 },
+            { "color": "green", "value": 99 }
+          ]}
+        }, "overrides": []
+      },
+      "options": { "colorMode": "value", "graphMode": "none", "textMode": "value" },
+      "targets": [{
+        "refId": "A",
+        "datasource": { "type": "influxdb", "uid": "k6-influxdb" },
+        "rawQuery": true,
+        "query": "SELECT mean(\"value\") * 100 FROM \"checks\" WHERE $timeFilter",
+        "resultFormat": "time_series"
+      }]
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Error rate (excl. abuse)",
+      "gridPos": { "x": 18, "y": 0, "w": 6, "h": 4 },
+      "datasource": { "type": "influxdb", "uid": "k6-influxdb" },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent", "min": 0, "max": 100,
+          "color": { "mode": "thresholds" },
+          "thresholds": { "mode": "absolute", "steps": [
+            { "color": "green", "value": null },
+            { "color": "orange", "value": 1 },
+            { "color": "red", "value": 5 }
+          ]}
+        }, "overrides": []
+      },
+      "options": { "colorMode": "value", "graphMode": "none", "textMode": "value" },
+      "targets": [{
+        "refId": "A",
+        "datasource": { "type": "influxdb", "uid": "k6-influxdb" },
+        "rawQuery": true,
+        "query": "SELECT mean(\"value\") * 100 FROM \"http_req_failed\" WHERE \"phase\" != 'abuse' AND $timeFilter",
+        "resultFormat": "time_series"
+      }]
+    },
+
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "p95 latency by endpoint, ms",
+      "gridPos": { "x": 0, "y": 4, "w": 12, "h": 8 },
+      "datasource": { "type": "influxdb", "uid": "k6-influxdb" },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "custom": { "lineInterpolation": "smooth", "lineWidth": 2, "fillOpacity": 10, "spanNulls": true, "showPoints": "never" }
+        }, "overrides": []
+      },
+      "targets": [{
+        "refId": "A",
+        "alias": "$tag_name",
+        "datasource": { "type": "influxdb", "uid": "k6-influxdb" },
+        "rawQuery": true,
+        "query": "SELECT percentile(\"value\", 95) FROM \"http_req_duration\" WHERE \"name\" =~ /.+/ AND \"phase\" != 'abuse' AND $timeFilter GROUP BY time(10s), \"name\" fill(null)",
+        "resultFormat": "time_series"
+      }]
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Error rate over time (excl. abuse) %",
+      "gridPos": { "x": 12, "y": 4, "w": 12, "h": 8 },
+      "datasource": { "type": "influxdb", "uid": "k6-influxdb" },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent", "min": 0,
+          "custom": { "lineInterpolation": "smooth", "lineWidth": 2, "fillOpacity": 25, "spanNulls": true, "showPoints": "never" }
+        }, "overrides": []
+      },
+      "targets": [{
+        "refId": "A",
+        "alias": "error rate",
+        "datasource": { "type": "influxdb", "uid": "k6-influxdb" },
+        "rawQuery": true,
+        "query": "SELECT mean(\"value\") * 100 FROM \"http_req_failed\" WHERE \"phase\" != 'abuse' AND $timeFilter GROUP BY time(10s) fill(null)",
+        "resultFormat": "time_series"
+      }]
+    },
+
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "Requests / sec",
+      "gridPos": { "x": 0, "y": 12, "w": 12, "h": 8 },
+      "datasource": { "type": "influxdb", "uid": "k6-influxdb" },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "custom": { "lineInterpolation": "smooth", "lineWidth": 2, "fillOpacity": 15, "spanNulls": true, "showPoints": "never" }
+        }, "overrides": []
+      },
+      "targets": [{
+        "refId": "A",
+        "alias": "rps",
+        "datasource": { "type": "influxdb", "uid": "k6-influxdb" },
+        "rawQuery": true,
+        "query": "SELECT sum(\"value\") / 10 FROM \"http_reqs\" WHERE $timeFilter GROUP BY time(10s) fill(0)",
+        "resultFormat": "time_series"
+      }]
+    },
+    {
+      "id": 8,
+      "type": "timeseries",
+      "title": "Status codes (req/10s, stacked)",
+      "gridPos": { "x": 12, "y": 12, "w": 12, "h": 8 },
+      "datasource": { "type": "influxdb", "uid": "k6-influxdb" },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "lineInterpolation": "stepAfter", "lineWidth": 1, "fillOpacity": 70,
+            "spanNulls": true, "showPoints": "never",
+            "stacking": { "mode": "normal", "group": "A" }
+          }
+        }, "overrides": []
+      },
+      "targets": [{
+        "refId": "A",
+        "alias": "$tag_status",
+        "datasource": { "type": "influxdb", "uid": "k6-influxdb" },
+        "rawQuery": true,
+        "query": "SELECT sum(\"value\") FROM \"http_reqs\" WHERE $timeFilter GROUP BY time(10s), \"status\" fill(0)",
+        "resultFormat": "time_series"
+      }]
+    },
+
+    {
+      "id": 9,
+      "type": "timeseries",
+      "title": "Iteration duration p95 (user-step latency) ms",
+      "gridPos": { "x": 0, "y": 20, "w": 12, "h": 8 },
+      "datasource": { "type": "influxdb", "uid": "k6-influxdb" },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "custom": { "lineInterpolation": "smooth", "lineWidth": 2, "fillOpacity": 10, "spanNulls": true, "showPoints": "never" }
+        }, "overrides": []
+      },
+      "targets": [{
+        "refId": "A",
+        "alias": "p95",
+        "datasource": { "type": "influxdb", "uid": "k6-influxdb" },
+        "rawQuery": true,
+        "query": "SELECT percentile(\"value\", 95) FROM \"iteration_duration\" WHERE $timeFilter GROUP BY time(10s) fill(null)",
+        "resultFormat": "time_series"
+      }]
+    },
+    {
+      "id": 10,
+      "type": "timeseries",
+      "title": "VUs over time",
+      "gridPos": { "x": 12, "y": 20, "w": 12, "h": 8 },
+      "datasource": { "type": "influxdb", "uid": "k6-influxdb" },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": { "lineInterpolation": "stepAfter", "lineWidth": 2, "fillOpacity": 20, "spanNulls": true, "showPoints": "never" }
+        }, "overrides": []
+      },
+      "targets": [{
+        "refId": "A",
+        "alias": "vus",
+        "datasource": { "type": "influxdb", "uid": "k6-influxdb" },
+        "rawQuery": true,
+        "query": "SELECT max(\"value\") FROM \"vus\" WHERE $timeFilter GROUP BY time(10s) fill(null)",
+        "resultFormat": "time_series"
+      }]
+    },
+
+    {
+      "id": 11,
+      "type": "timeseries",
+      "title": "WS handshake p95, ms",
+      "gridPos": { "x": 0, "y": 28, "w": 12, "h": 8 },
+      "datasource": { "type": "influxdb", "uid": "k6-influxdb" },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "custom": { "lineInterpolation": "smooth", "lineWidth": 2, "fillOpacity": 10, "spanNulls": true, "showPoints": "never" }
+        }, "overrides": []
+      },
+      "targets": [{
+        "refId": "A",
+        "alias": "handshake p95",
+        "datasource": { "type": "influxdb", "uid": "k6-influxdb" },
+        "rawQuery": true,
+        "query": "SELECT percentile(\"value\", 95) FROM \"ws_handshake_ms\" WHERE $timeFilter GROUP BY time(10s) fill(null)",
+        "resultFormat": "time_series"
+      }]
+    },
+    {
+      "id": 12,
+      "type": "timeseries",
+      "title": "WS: connect failures + msgs/s",
+      "gridPos": { "x": 12, "y": 28, "w": 12, "h": 8 },
+      "datasource": { "type": "influxdb", "uid": "k6-influxdb" },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": { "lineInterpolation": "smooth", "lineWidth": 2, "fillOpacity": 10, "spanNulls": true, "showPoints": "never" }
+        }, "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "alias": "connect failures (count/10s)",
+          "datasource": { "type": "influxdb", "uid": "k6-influxdb" },
+          "rawQuery": true,
+          "query": "SELECT sum(\"value\") FROM \"ws_connect_failures\" WHERE $timeFilter GROUP BY time(10s) fill(0)",
+          "resultFormat": "time_series"
+        },
+        {
+          "refId": "B",
+          "alias": "msgs sent /s",
+          "datasource": { "type": "influxdb", "uid": "k6-influxdb" },
+          "rawQuery": true,
+          "query": "SELECT sum(\"value\") / 10 FROM \"ws_msgs_sent\" WHERE $timeFilter GROUP BY time(10s) fill(0)",
+          "resultFormat": "time_series"
+        },
+        {
+          "refId": "C",
+          "alias": "msgs received /s",
+          "datasource": { "type": "influxdb", "uid": "k6-influxdb" },
+          "rawQuery": true,
+          "query": "SELECT sum(\"value\") / 10 FROM \"ws_msgs_received\" WHERE $timeFilter GROUP BY time(10s) fill(0)",
+          "resultFormat": "time_series"
+        }
+      ]
+    }
+  ]
+}

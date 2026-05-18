@@ -1,0 +1,31 @@
+     ✓ ws msg non-empty
+     ✗ ws 101
+      ↳  88% — ✓ 1894 / ✗ 243
+
+     █ setup
+
+   ✓ checks.........................: 99.90% ✓ 263301      ✗ 243  
+     data_received..................: 27 MB  128 kB/s
+     data_sent......................: 2.0 MB 9.5 kB/s
+     http_req_blocked...............: avg=160.52µs min=500ns    med=2.62µs   max=3.4ms    p(90)=524.17µs p(95)=625.76µs
+     http_req_connecting............: avg=142.81µs min=0s       med=0s       max=3.05ms   p(90)=484.14µs p(95)=581.98µs
+     http_req_duration..............: avg=914.5µs  min=195.5µs  med=498.67µs max=201.03ms p(90)=1.81ms   p(95)=2.41ms  
+       { expected_response:true }...: avg=914.5µs  min=195.5µs  med=498.67µs max=201.03ms p(90)=1.81ms   p(95)=2.41ms  
+     http_req_failed................: 0.00%  ✓ 0           ✗ 2139 
+     http_req_receiving.............: avg=39.67µs  min=3.29µs   med=24.41µs  max=1.54ms   p(90)=87.47µs  p(95)=149.49µs
+     http_req_sending...............: avg=29.42µs  min=2.33µs   med=13.62µs  max=1.83ms   p(90)=58.09µs  p(95)=97.47µs 
+     http_req_tls_handshaking.......: avg=0s       min=0s       med=0s       max=0s       p(90)=0s       p(95)=0s      
+     http_req_waiting...............: avg=845.39µs min=173.47µs med=439.58µs max=201ms    p(90)=1.64ms   p(95)=2.28ms  
+     http_reqs......................: 2139   10.236185/s
+     iteration_duration.............: avg=12.15s   min=16.99ms  med=12.16s   max=17.51s   p(90)=16.04s   p(95)=16.78s  
+     iterations.....................: 2137   10.226614/s
+     vus............................: 22     min=0         max=400
+     vus_max........................: 517    min=517       max=517
+   ✗ ws_connect_failures............: 243    1.162877/s
+     ws_connecting..................: avg=1.51s    min=1.21ms   med=279.93ms max=5.51s    p(90)=4.77s    p(95)=5.01s   
+     ws_handshake_ms................: avg=1.11s    min=1ms      med=216.5ms  max=5.51s    p(90)=4.24s    p(95)=4.78s   
+     ✓ { phase:average }............: avg=8.09ms   min=2ms      med=6.5ms    max=33ms     p(90)=17ms     p(95)=20ms    
+     ws_msgs_received...............: 261407 1250.963222/s
+     ws_msgs_sent...................: 8465   40.509258/s
+     ws_session_duration............: avg=12.15s   min=4.04s    med=12.16s   max=17.51s   p(90)=16.04s   p(95)=16.77s  
+     ws_sessions....................: 2137   10.226614/s

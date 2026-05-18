@@ -1,0 +1,33 @@
+     ✓ send 2xx
+     ✓ history 2xx
+     ✓ no-auth 4xx
+     ✓ bad-payload 4xx
+     ✓ big-text not 5xx
+     ✓ missing-chat not 5xx
+
+     █ setup
+
+     checks......................................: 100.00% ✓ 34924      ✗ 0    
+     data_received...............................: 1.1 GB  3.9 MB/s
+     data_sent...................................: 99 MB   340 kB/s
+     dropped_iterations..........................: 942     3.241173/s
+     http_req_blocked............................: avg=7.78µs   min=208ns   med=1.41µs   max=3.2ms    p(90)=2.75µs   p(95)=3.66µs  
+     http_req_connecting.........................: avg=5.49µs   min=0s      med=0s       max=3.02ms   p(90)=0s       p(95)=0s      
+     http_req_duration...........................: avg=134.04ms min=1.03ms  med=26.33ms  max=834.16ms p(90)=534.89ms p(95)=614.41ms
+       { expected_response:true }................: avg=144.63ms min=2.63ms  med=46ms     max=834.16ms p(90)=536.95ms p(95)=612.01ms
+     ✓ { phase:average,name:messages/history }...: avg=14.3ms   min=7.43ms  med=12.71ms  max=87.8ms   p(90)=21.24ms  p(95)=25.29ms 
+     ✓ { phase:average,name:messages/send }......: avg=10.12ms  min=5.82ms  med=9.13ms   max=58.26ms  p(90)=13.93ms  p(95)=16.21ms 
+     http_req_failed.............................: 15.35%  ✓ 5364       ✗ 29562
+     ✓ { phase:average }.........................: 0.00%   ✓ 0          ✗ 6444 
+     ✓ { phase:smoke }...........................: 0.00%   ✓ 0          ✗ 162  
+     http_req_receiving..........................: avg=322.79µs min=4.12µs  med=30.5µs   max=84.28ms  p(90)=221.98µs p(95)=377.72µs
+     http_req_sending............................: avg=13.04µs  min=1.12µs  med=8.04µs   max=6.43ms   p(90)=21.37µs  p(95)=32.98µs 
+     http_req_tls_handshaking....................: avg=0s       min=0s      med=0s       max=0s       p(90)=0s       p(95)=0s      
+     http_req_waiting............................: avg=133.71ms min=1ms     med=26.22ms  max=831.51ms p(90)=533.62ms p(95)=613.84ms
+     http_reqs...................................: 34926   120.171147/s
+     iteration_duration..........................: avg=969.68ms min=16.49ms med=951.71ms max=2.94s    p(90)=1.8s     p(95)=2.23s   
+     iterations..................................: 15674   53.930097/s
+     latency_message_history.....................: avg=157.83ms min=7.34ms  med=68.25ms  max=834.16ms p(90)=553.78ms p(95)=638.25ms
+     latency_message_send........................: avg=140.47ms min=5.82ms  med=44.95ms  max=787.44ms p(90)=527.07ms p(95)=595.59ms
+     vus.........................................: 10      min=0        max=225
+     vus_max.....................................: 283     min=160      max=283
